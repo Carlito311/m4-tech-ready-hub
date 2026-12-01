@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>M4 Tech Ready Hub | Ntiva RMM &amp; MDM Download Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Showroom Dark adapted to Executive Gold & Black (strictly no navy) */
+      --background: #080809;
+      --surface-container-low: #121214;
+      --surface-container: #1b1b1e;
+      --surface-container-high: #26262a;
+
+      /* Ink */
+      --on-surface: #f5f2eb;
+      --on-surface-variant: #b8b2a6;
+
+      /* Rules & Edges */
+      --outline: #6e5c26;
+      --outline-variant: #2c271c;
+
+      /* Executive Gold Accents */
+      --primary: #d4af37;
+      --primary-hover: #e5c453;
+      --on-primary: #080809;
+      --primary-container: #26200f;
+      --on-primary-container: #efd37d;
+      --secondary: #e2c15a;
+      --tertiary: #121214;
+      --error: #f06e6e;
+      --on-error: #080809;
+
+      /* QR high-contrast tokens */
+      --qr-light: #f8f4ea;
+      --qr-dark: #080809;
+
+      /* Semantic */
+      --positive: #52c47c;
+      --warning: #e5a93c;
+      --focus: #e5c453;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 1.25rem;
+      --rounded-md: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.035em;
+      --figure-tracking: -0.03em;
+      --gold-ring: 1px solid var(--outline);
+      --subtle-rule: 1px solid var(--outline-variant);
+      --gold-glow: 0 0 0 1px var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus ring */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead / Dual-Brand Header */
+    .masthead {
+      border-bottom: var(--subtle-rule);
+      padding-block: var(--space-lg);
+      background-color: var(--background);
+    }
+    .masthead-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .brand-divider {
+      width: 1px;
+      height: 2rem;
+      background-color: var(--outline);
+    }
+    .logo-svg {
+      display: block;
+      height: 2rem;
+      width: auto;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .hub-badge-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections & Tonal Bands */
+    .band {
+      padding-block: var(--space-2xl);
+    }
+    .band-alt {
+      background-color: var(--surface-container-low);
+      border-top: var(--subtle-rule);
+      border-bottom: var(--subtle-rule);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    /* Centered Headline Stack */
+    .headline-stack {
+      text-align: center;
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-stack h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.05;
+    }
+    .headline-stack h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .gold-accent-word {
+      color: var(--primary);
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 56ch;
+      margin: var(--space-md) auto 0;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+    }
+
+    /* Prominent Large Pill Download Buttons */
+    .pill-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .pill-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      min-height: 4.5rem;
+      min-width: 18rem;
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-family: var(--font-headline);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .pill-download-btn:hover {
+      transform: translateY(-2px);
+    }
+    .pill-download-btn:active {
+      transform: translateY(0);
+    }
+    .pill-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary);
+    }
+    .pill-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .pill-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--primary);
+    }
+    .pill-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .pill-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex-shrink: 0;
+    }
+    .pill-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.125rem;
+    }
+    .pill-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .pill-sub {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      opacity: 0.86;
+    }
+
+    /* Direct Installer URL Bar (populated by pill buttons) */
+    .installer-url-panel {
+      max-width: 780px;
+      margin: var(--space-lg) auto 0;
+      background-color: var(--surface-container-low);
+      border: var(--gold-ring);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: left;
+    }
+    .installer-url-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .installer-url-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .installer-url-status {
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+      margin: 0;
+    }
+    .installer-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .installer-url-field {
+      flex: 1 1 280px;
+      min-width: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--subtle-rule);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      min-height: 2.75rem;
+    }
+
+    /* Silent Install Notice Banner */
+    .silent-notice-card {
+      max-width: 780px;
+      margin: var(--space-xl) auto 0;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .silent-notice-icon {
+      color: var(--primary);
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    .silent-notice-body h3 {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+      color: var(--primary);
+    }
+    .silent-notice-body p {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      max-width: 65ch;
+    }
+
+    /* Dedicated iPad / Mobile QR Section */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      margin-top: var(--space-xl);
+    }
+    .qr-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--gold-ring);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+    }
+    .qr-frame {
+      background-color: var(--qr-light);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 2px solid var(--primary);
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-url-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      word-break: break-all;
+      margin: 0;
+    }
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .btn-action-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: var(--gold-ring);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-action-pill:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn-action-pill.is-copied {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .mobile-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mobile-steps h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .mobile-steps-intro {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+    .step-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-item {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-content strong {
+      display: block;
+      color: var(--on-surface);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .step-content p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Windows Silent Installation & Interactive Verification Checklist */
+    .guide-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+    .tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .band-alt .tile {
+      background-color: var(--background);
+    }
+    .tile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .tile-header h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .progress-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Interactive Checklist Items */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--surface-container);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+      border: 1px solid transparent;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+    }
+    .check-row:hover {
+      background-color: var(--surface-container-high);
+    }
+    .check-row.is-done {
+      border-color: var(--outline);
+    }
+    .check-box {
+      width: 1.375rem;
+      height: 1.375rem;
+      border-radius: 0.375rem;
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+      background-color: transparent;
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row.is-done .check-box {
+      background-color: var(--primary);
+    }
+    .check-row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .check-row-title {
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+    }
+    .check-row.is-done .check-row-title {
+      color: var(--primary);
+    }
+    .check-row-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .checklist-footer {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .checklist-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .checklist-status.all-done {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Visual Verification & Alerts Column */
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .tray-preview-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border: var(--subtle-rule);
+    }
+    .alert-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--warning);
+    }
+    .alert-card.is-critical {
+      border-left-color: var(--error);
+    }
+    .alert-card h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--warning);
+    }
+    .alert-card.is-critical h4 {
+      color: var(--error);
+    }
+    .alert-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Support & Key Contacts Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .contact-card {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .contact-card.is-featured {
+      border: var(--gold-ring);
+      background-color: var(--primary-container);
+    }
+    .contact-role {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .contact-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .contact-detail {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .contact-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    /* SLA Compact Reference Table */
+    .sla-tile {
+      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .sla-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .sla-table th,
+    .sla-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--subtle-rule);
+    }
+    .sla-table th {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: var(--label-size);
+    }
+    .sla-table td:last-child {
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sla-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ticket-checklist-strip {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--subtle-rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .ticket-chip {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .site-footer p {
+      margin: var(--space-xs) auto;
+      max-width: 65ch;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .qr-grid,
+      .guide-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { grid-template-columns: 1fr; }
+      .masthead-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-lockup {
+        justify-content: center;
+      }
+      .pill-download-btn {
+        width: 100%;
+        min-width: 0;
+      }
+      .band {
+        padding-block: var(--space-xl);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dual-Brand Executive Header -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <!-- Comanity Inline SVG Logo -->
+        <svg class="logo-svg" viewBox="0 0 210 38" role="img" aria-label="Comanity logo" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" fill-rule="evenodd">
+            <rect x="2" y="4" width="30" height="30" rx="7" stroke="var(--primary)" stroke-width="2.2" fill="var(--surface-container-low)"/>
+            <path d="M17 10L25 16.5V27H20.5V20.5H13.5V27H9V16.5L17 10Z" fill="var(--primary)"/>
+            <circle cx="17" cy="16" r="2" fill="var(--background)"/>
+          </g>
+          <text x="42" y="25" fill="var(--on-surface)" font-family="Inter Tight, sans-serif" font-size="20" font-weight="700" letter-spacing="0.06em">COMANITY</text>
+        </svg>
+
+        <span class="brand-divider" aria-hidden="true"></span>
+
+        <!-- Ntiva Inline SVG Logo -->
+        <svg class="logo-svg" viewBox="0 0 148 38" role="img" aria-label="Ntiva logo" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" fill-rule="evenodd">
+            <circle cx="19" cy="19" r="14" stroke="var(--primary)" stroke-width="2.2" fill="var(--surface-container-low)"/>
+            <path d="M12.5 23.5V14.5H16.2L21.8 20.6V14.5H25.2V23.5H21.6L15.9 17.3V23.5H12.5Z" fill="var(--primary)"/>
+          </g>
+          <text x="42" y="25" fill="var(--primary)" font-family="Inter Tight, sans-serif" font-size="21" font-weight="700" letter-spacing="0.04em">ntiva</text>
+        </svg>
+      </div>
+
+      <div class="hub-badge">
+        <span class="hub-badge-dot" aria-hidden="true"></span>
+        <span>Matter 4 · Systems &amp; Technology</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Primary Pill Download Buttons -->
+    <section class="band" aria-labelledby="hub-title">
+      <div class="container">
+        <div class="headline-stack">
+          <p class="eyebrow">Ntiva RMM &amp; MDM Download Center</p>
+          <h1 id="hub-title">M4 Tech Ready <span class="gold-accent-word">Hub</span></h1>
+          <p class="lede">
+            Install Ntiva managed device agents on your Windows workstation, Mac, or organization-issued iPad so your endpoint stays patched, protected, and connected to Comanity IT support.
+          </p>
+
+          <div class="pill-cta-group">
+            <!-- 1. Windows PC Download Pill Button -->
+            <button
+              type="button"
+              id="btn-windows-download"
+              class="pill-download-btn pill-primary"
+              onclick="selectInstaller('windows')"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 4.75L11.25 3.6V11.5H3V4.75ZM12.5 3.42L21 2.25V11.5H12.5V3.42ZM3 12.75H11.25V20.65L3 19.5V12.75ZM12.5 12.75H21V21.75L12.5 20.58V12.75Z"/>
+              </svg>
+              <span class="pill-text-stack">
+                <span class="pill-title">Windows PC Download</span>
+                <span class="pill-sub">Datto RMM Agent · Silent Windows Installer</span>
+              </span>
+            </button>
+
+            <!-- 2. Mac Download Pill Button -->
+            <button
+              type="button"
+              id="btn-mac-download"
+              class="pill-download-btn pill-secondary"
+              onclick="selectInstaller('mac')"
+            >
+              <svg class="pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43ZM20.63 17.54c-.36.83-.79 1.6-1.31 2.31-.68.92-1.24 1.56-1.66 1.9-.67.61-1.38.92-2.14.94-.54 0-1.2-.16-1.97-.47-.78-.31-1.49-.47-2.15-.47-.69 0-1.43.16-2.21.47-.78.31-1.41.48-1.9.5-.73.03-1.46-.29-2.19-.96-.46-.39-1.04-1.05-1.74-1.99-.75-1.03-1.36-2.23-1.84-3.6-.51-1.48-.77-2.92-.77-4.3 0-1.59.35-2.95 1.04-4.09.54-.91 1.27-1.63 2.18-2.16.91-.53 1.9-.8 2.96-.82.58 0 1.34.18 2.28.53.94.35 1.54.53 1.81.53.2 0 .87-.21 2.01-.62 1.07-.38 1.98-.54 2.72-.48 2.01.16 3.52.95 4.53 2.38-1.8 1.09-2.69 2.61-2.67 4.58.02 1.53.57 2.8 1.67 3.81.5.47 1.07.83 1.71 1.09-.14.4-.29.78-.45 1.15Z"/>
+              </svg>
+              <span class="pill-text-stack">
+                <span class="pill-title">Mac Download</span>
+                <span class="pill-sub">Addigy MDM Enrollment · macOS Profile</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Direct Installer Destination Bar -->
+          <div class="installer-url-panel" aria-live="polite">
+            <div class="installer-url-header">
+              <label for="selected-installer-url" id="selected-installer-label" class="installer-url-label">Windows PC Download URL (Datto RMM Agent)</label>
+              <p id="selected-installer-status" class="installer-url-status">Select either pill button above to copy its direct installer link</p>
+            </div>
+            <div class="installer-url-row">
+              <input
+                type="text"
+                id="selected-installer-url"
+                class="installer-url-field"
+                readonly
+                value="https://vidal.rmm.datto.com/download-agent/windows/12d82cde-6e57-484d-8471-b6f904ca7e63"
+              >
+              <button
+                type="button"
+                id="btn-copy-selected-url"
+                class="btn-action-pill"
+                onclick="copySelectedInstallerUrl()"
+              >
+                Copy Direct Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Silent Installation Callout -->
+        <div class="silent-notice-card" role="note" aria-label="Silent background installation guidance">
+          <svg class="silent-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div class="silent-notice-body">
+            <h3>Installation Runs Silently in the Background</h3>
+            <p>
+              After launching the Windows installer, <strong>no setup window, progress bar, or pop-up confirmation message will appear</strong>. This is expected behavior. Wait 1 to 2 minutes for background setup to finish, verify the tray icon near your clock, and do not run the installer a second time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated iPad / Mobile Addigy QR Enrollment Section -->
+    <section class="band band-alt" aria-labelledby="ipad-section-title">
+      <div class="container">
+        <div class="headline-stack" style="padding-block: 0 var(--space-md);">
+          <p class="eyebrow">iPad &amp; Mobile Enrollment</p>
+          <h2 id="ipad-section-title">Scan to Enroll Your <span class="gold-accent-word">iPad or Mobile Device</span></h2>
+          <p class="lede">
+            Point your organization-issued iPad camera at the Addigy QR code below to install the managed device profile directly.
+          </p>
+        </div>
+
+        <div class="qr-grid">
+          <div class="qr-card">
+            <div class="qr-frame" id="qr-container" role="img" aria-label="Scannable QR code for Addigy iPad enrollment at link.ntiva.com/addigy_interfaithgroup_actions">
+              <!-- Populated deterministically by inline ISO/IEC 18004 QR generator -->
+            </div>
+            <p class="qr-url-label" id="ipad-url-display">https://link.ntiva.com/addigy_interfaithgroup_actions</p>
+            <div class="qr-actions">
+              <button type="button" id="btn-copy-addigy" class="btn-action-pill" onclick="copyTextValue('https://link.ntiva.com/addigy_interfaithgroup_actions', 'btn-copy-addigy', 'Copy Enrollment Link')">
+                Copy Enrollment Link
+              </button>
+            </div>
+          </div>
+
+          <div class="mobile-steps">
+            <h3>Addigy MDM Mobile Walkthrough</h3>
+            <p class="mobile-steps-intro">
+              Organization-issued iPads are enrolled into Ntiva mobile device management for application access, security compliance, and remote troubleshooting.
+            </p>
+            <ol class="step-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <div class="step-content">
+                  <strong>Scan with the iPad Camera</strong>
+                  <p>Open the Camera app on your iPad and hold it over the QR code until the Safari link banner appears at the top of the screen.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <div class="step-content">
+                  <strong>Download the Addigy Profile</strong>
+                  <p>Tap the Safari banner to open the Addigy enrollment page and tap <strong>Allow</strong> when prompted to download the configuration profile.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <div class="step-content">
+                  <strong>Approve in iPad Settings</strong>
+                  <p>Open <strong>Settings → Profile Downloaded</strong> (or <strong>General → VPN &amp; Device Management</strong>) and complete the install prompt. Enrollment finalizes silently once installed.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows Silent Installation Guide & Readiness Checklist -->
+    <section class="band" aria-labelledby="windows-guide-title">
+      <div class="container">
+        <div class="headline-stack" style="padding-block: 0 var(--space-md);">
+          <p class="eyebrow">Workstation Verification Guide</p>
+          <h2 id="windows-guide-title">Step-by-Step <span class="gold-accent-word">Silent Setup</span> Checklist</h2>
+          <p class="lede">
+            Follow each step in order when installing the Datto RMM agent on Windows. Your progress saves automatically while you complete setup.
+          </p>
+        </div>
+
+        <div class="guide-split">
+          <!-- Interactive Verification Checklist -->
+          <div class="tile">
+            <div class="tile-header">
+              <h3>Windows Datto RMM Agent Steps</h3>
+              <span id="checklist-progress-pill" class="progress-pill">0 / 6 completed</span>
+            </div>
+
+            <div class="checklist" id="checklist-items">
+              <button type="button" class="check-row" data-step="0" onclick="toggleStep(0)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">1. Download AgentSetup_[Company].exe</span>
+                  <span class="check-row-desc">Select the Windows PC Download pill above. The installer saves to your Downloads folder.</span>
+                </span>
+              </button>
+
+              <button type="button" class="check-row" data-step="1" onclick="toggleStep(1)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">2. Keep the file if your browser warns</span>
+                  <span class="check-row-desc">Click the three dots (…) beside the download and select Keep, then click the arrow beside Delete and choose Keep anyway.</span>
+                </span>
+              </button>
+
+              <button type="button" class="check-row" data-step="2" onclick="toggleStep(2)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">3. Right-click and Run as administrator</span>
+                  <span class="check-row-desc">Open Downloads, right-click AgentSetup_[Company].exe, and select Run as administrator.</span>
+                </span>
+              </button>
+
+              <button type="button" class="check-row" data-step="3" onclick="toggleStep(3)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">4. Wait 1–2 minutes (silent background install)</span>
+                  <span class="check-row-desc">No setup window, progress bar, or pop-up confirmation appears. Do not run the installer a second time.</span>
+                </span>
+              </button>
+
+              <button type="button" class="check-row" data-step="4" onclick="toggleStep(4)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">5. Confirm the tray icon near your clock</span>
+                  <span class="check-row-desc">Look near the bottom-right clock (click ^ to show hidden icons) for the blue circle with a white wave through it.</span>
+                </span>
+              </button>
+
+              <button type="button" class="check-row" data-step="5" onclick="toggleStep(5)" aria-pressed="false">
+                <span class="check-box" aria-hidden="true"></span>
+                <span class="check-row-text">
+                  <span class="check-row-title">6. Delete the installer from Downloads</span>
+                  <span class="check-row-desc">Once the tray icon is visible, delete AgentSetup_[Company].exe from your Downloads folder.</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="checklist-footer">
+              <p id="checklist-status-text" class="checklist-status">Check off each step as you complete it on your workstation.</p>
+              <button type="button" id="btn-reset-checklist" class="btn-action-pill" onclick="resetChecklist(this)">Reset Checklist</button>
+            </div>
+          </div>
+
+          <!-- Visual Tray Schematic & Critical Warnings -->
+          <div class="stack-col">
+            <div class="tile">
+              <h3>How to Verify Silent Completion</h3>
+              <p class="contact-detail" style="margin-top: var(--space-xs);">
+                Because there is no pop-up confirmation message, the Windows system tray icon is your confirmation that Ntiva RMM is active.
+              </p>
+
+              <div class="tray-preview-box">
+                <svg viewBox="0 0 360 96" width="100%" role="img" aria-label="Illustration of Windows taskbar bottom-right clock showing the hidden icons arrow and Datto RMM wave icon" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="18" width="356" height="62" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="20" y="54" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="12" font-weight="500">System Tray</text>
+                  <!-- ^ chevron -->
+                  <path d="M158 52L164 45L170 52" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Highlighted Datto RMM Icon Badge -->
+                  <circle cx="206" cy="49" r="19" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle cx="206" cy="49" r="12" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <path d="M197 50C199.5 46.5 202.5 46.5 205 50C207.5 53.5 210.5 53.5 213 50" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+                  <!-- Wi-Fi / Volume simplified glyphs -->
+                  <path d="M242 54H250V44H242V54ZM244 46H248V52H244V46Z" fill="var(--on-surface-variant)"/>
+                  <!-- Clock -->
+                  <text x="278" y="45" fill="var(--on-surface)" font-family="Inter, sans-serif" font-size="12" font-weight="600">9:45 AM</text>
+                  <text x="276" y="61" fill="var(--on-surface-variant)" font-family="Inter, sans-serif" font-size="10.5">12/01/2026</text>
+                  <!-- Callout Label -->
+                  <text x="160" y="12" fill="var(--secondary)" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Look for the wave badge (click ^ if hidden)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="alert-card is-critical">
+              <h4>Administrator Credentials Required</h4>
+              <p>
+                If Windows prompts for an administrator username and password that you do not have, <strong>stop immediately and let your manager or IT know</strong>. Do not guess at a password.
+              </p>
+            </div>
+
+            <div class="alert-card">
+              <h4>Do Not Run Twice</h4>
+              <p>
+                The Datto RMM installer leaves no completion pop-up. Give the workstation a full 1–2 minutes after approving administrator access before checking the tray icon.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Contact Details & Ntiva Support Channels -->
+    <section class="band band-alt" aria-labelledby="support-title">
+      <div class="container">
+        <div class="headline-stack" style="padding-block: 0 var(--space-md);">
+          <p class="eyebrow">Support &amp; Escalation</p>
+          <h2 id="support-title">Key Contacts &amp; <span class="gold-accent-word">IT Help Desk</span></h2>
+          <p class="lede">
+            Need installation assistance, admin credentials, or device triage? Reach out to Carlos Saenz or submit a request directly through Ntiva.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Featured Primary Contact: Carlos Saenz -->
+          <div class="contact-card is-featured">
+            <div>
+              <p class="contact-role">Matter 4 Project Steward · Key Contact</p>
+              <h3 class="contact-name">Carlos Saenz</h3>
+              <p class="contact-detail">
+                Primary internal point of contact for Transition &amp; Integration, M4 device readiness, and escalations.
+              </p>
+            </div>
+            <div>
+              <p class="contact-detail" style="margin-bottom: var(--space-sm);">
+                <a class="contact-link" href="mailto:csaenz@interfaithgroup.org">csaenz@interfaithgroup.org</a>
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <a class="btn-action-pill" href="mailto:csaenz@interfaithgroup.org">Email Carlos</a>
+                <button type="button" id="btn-copy-carlos" class="btn-action-pill" onclick="copyTextValue('csaenz@interfaithgroup.org', 'btn-copy-carlos', 'Copy Email')">
+                  Copy Email
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ntiva Client Portal & Email -->
+          <div class="contact-card">
+            <div>
+              <p class="contact-role">Ntiva Managed IT · Everyday Support</p>
+              <h3 class="contact-name">Client Portal &amp; Email</h3>
+              <p class="contact-detail">
+                Submit and track everyday workstation, M365, and iPad requests online or via support email.
+              </p>
+            </div>
+            <div>
+              <p class="contact-detail" style="margin-bottom: var(--space-xs);">
+                Portal: <strong style="color: var(--primary);">ncp.ntiva.com</strong>
+              </p>
+              <p class="contact-detail" style="margin-bottom: var(--space-sm);">
+                Email: <a class="contact-link" href="mailto:support@ntiva.com">support@ntiva.com</a>
+              </p>
+              <button type="button" id="btn-copy-ntiva-email" class="btn-action-pill" onclick="copyTextValue('support@ntiva.com', 'btn-copy-ntiva-email', 'Copy Support Email')">
+                Copy Support Email
+              </button>
+            </div>
+          </div>
+
+          <!-- Ntiva 24/7 Outage & Emergency Line -->
+          <div class="contact-card">
+            <div>
+              <p class="contact-role">Ntiva 24/7 Dispatch · Outages &amp; Emergencies</p>
+              <h3 class="contact-name">1-888-996-8482</h3>
+              <p class="contact-detail">
+                Always call by phone for server, internet, email, or multi-user outages—including after hours and weekends.
+              </p>
+            </div>
+            <div>
+              <p class="contact-detail" style="margin-bottom: var(--space-sm);">
+                Ntiva will never ask for your password—only an MFA code for a request you opened.
+              </p>
+              <a class="btn-action-pill" href="tel:+18889968482">Call 1-888-996-8482</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ntiva Response SLAs & Ticket Prep -->
+        <div class="sla-tile">
+          <h3 style="font-size: var(--subhead-size); font-weight: 700;">Ntiva Ticket Response Targets</h3>
+          <table class="sla-table" aria-label="Ntiva support priority response times">
+            <thead>
+              <tr>
+                <th scope="col">Priority Level</th>
+                <th scope="col">Typical Impact</th>
+                <th scope="col">Target Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Priority 1 · Immediate</td>
+                <td>All users affected, full outage (always call 1-888-996-8482)</td>
+                <td>15 minutes</td>
+              </tr>
+              <tr>
+                <td>Priority 2 · Quick</td>
+                <td>More than one user, critical system down</td>
+                <td>1 hour</td>
+              </tr>
+              <tr>
+                <td>Priority 3 · Normal</td>
+                <td>One or several users, degraded performance</td>
+                <td>4 hours</td>
+              </tr>
+              <tr>
+                <td>Priority 4 · Scheduled</td>
+                <td>Non-urgent, routine requests and setup</td>
+                <td>24 hours</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ticket-checklist-strip">
+            <span style="font-size: var(--label-size); font-weight: 600; color: var(--secondary);">Include in every request:</span>
+            <span class="ticket-chip">1. Application name</span>
+            <span class="ticket-chip">2. Equipment type</span>
+            <span class="ticket-chip">3. Error screenshot</span>
+            <span class="ticket-chip">4. Who else is affected</span>
+            <span class="ticket-chip">5. Location &amp; best callback</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Comanity · Matter 4 (Systems &amp; Technology) · Ntiva Signature Support Plan Core</p>
+      <p>Grounded in Ntiva Datto RMM How-To Guide, Comanity Welcome Deck, and IFG IT Standard Operating Procedure.</p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const WINDOWS_URL = `https://vidal.rmm.datto.com/download-agent/windows/12d82cde-6e57-484d-8471-b6f904ca7e63`;
+    const ADDIGY_URL = `https://link.ntiva.com/addigy_interfaithgroup_actions`;
+    const TOTAL_STEPS = 6;
+    let completedSteps = [false, false, false, false, false, false];
+
+    function selectInstaller(platform) {
+      const labelEl = document.getElementById('selected-installer-label');
+      const statusEl = document.getElementById('selected-installer-status');
+      const inputEl = document.getElementById('selected-installer-url');
+      if (!labelEl || !statusEl || !inputEl) return;
+
+      const isWin = platform === 'windows';
+      const targetUrl = isWin ? WINDOWS_URL : ADDIGY_URL;
+      labelEl.textContent = isWin
+        ? `Windows PC Download URL (Datto RMM Agent)`
+        : `Mac Download URL (Addigy MDM Enrollment)`;
+      inputEl.value = targetUrl;
+      inputEl.focus();
+      inputEl.select();
+
+      copyTextValue(targetUrl, 'btn-copy-selected-url', 'Copy Direct Link');
+      statusEl.textContent = `Copied to clipboard — paste into a new browser tab to start download`;
+    }
+
+    function copySelectedInstallerUrl() {
+      const inputEl = document.getElementById('selected-installer-url');
+      const statusEl = document.getElementById('selected-installer-status');
+      if (!inputEl) return;
+      inputEl.focus();
+      inputEl.select();
+      copyTextValue(inputEl.value, 'btn-copy-selected-url', 'Copy Direct Link');
+      if (statusEl) {
+        statusEl.textContent = `Copied to clipboard — paste into a new browser tab to start download`;
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       Self-Contained ISO/IEC 18004 QR Code Generator (Version 4-M, Byte)
+       Generates a scannable 33x33 vector SVG with 4-module quiet zone.
+       ------------------------------------------------------------------ */
+    function buildQrMatrixV4M(text) {
+      const size = 33;
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        bytes.push(text.charCodeAt(i) & 0xff);
+      }
+
+      // GF(256) with primitive polynomial 0x11D
+      const exp = new Array(512);
+      const log = new Array(256).fill(0);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        exp[i] = x;
+        exp[i + 255] = x;
+        log[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return exp[log[a] + log[b]];
+      }
+
+      function rsGenPoly(ecLen) {
+        let gen = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(gen.length + 1).fill(0);
+          for (let j = 0; j < gen.length; j++) {
+            next[j] ^= gen[j];
+            next[j + 1] ^= gfMul(gen[j], exp[i]);
+          }
+          gen = next;
+        }
+        return gen;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const rem = new Array(ecLen).fill(0);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          rem.shift();
+          rem.push(0);
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) {
+              rem[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+        }
+        return rem;
+      }
+
+      // Encode bit stream for Version 4-M (capacity: 64 data codewords)
+      const bitStream = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bitStream.push((val >> i) & 1);
+        }
+      }
+
+      // Byte mode (0100) + 8-bit length
+      pushBits(4, 4);
+      pushBits(bytes.length, 8);
+      for (let i = 0; i < bytes.length; i++) {
+        pushBits(bytes[i], 8);
+      }
+
+      const maxBits = 64 * 8;
+      const termLen = Math.min(4, maxBits - bitStream.length);
+      pushBits(0, termLen);
+      while (bitStream.length % 8 !== 0) {
+        bitStream.push(0);
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < bitStream.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) {
+          b = (b << 1) | bitStream[i + j];
+        }
+        dataCodewords.push(b);
+      }
+
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (dataCodewords.length < 64) {
+        dataCodewords.push(padBytes[padIdx % 2]);
+        padIdx++;
+      }
+
+      // V4-M: 2 blocks of 32 data codewords + 18 EC codewords each
+      const block0 = dataCodewords.slice(0, 32);
+      const block1 = dataCodewords.slice(32, 64);
+      const ec0 = rsRemainder(block0, 18);
+      const ec1 = rsRemainder(block1, 18);
+
+      const finalCodewords = [];
+      for (let i = 0; i < 32; i++) {
+        finalCodewords.push(block0[i], block1[i]);
+      }
+      for (let i = 0; i < 18; i++) {
+        finalCodewords.push(ec0[i], ec1[i]);
+      }
+
+      const allBits = [];
+      for (let i = 0; i < finalCodewords.length; i++) {
+        for (let b = 7; b >= 0; b--) {
+          allBits.push((finalCodewords[i] >> b) & 1);
+        }
+      }
+      // Version 4 requires 7 remainder bits
+      for (let i = 0; i < 7; i++) {
+        allBits.push(0);
+      }
+
+      // Matrix initialization
+      const modules = Array.from({ length: size }, function () {
+        return new Array(size).fill(0);
+      });
+      const isFunc = Array.from({ length: size }, function () {
+        return new Array(size).fill(false);
+      });
+
+      function setFunc(r, c, val) {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          modules[r][c] = val ? 1 : 0;
+          isFunc[r][c] = true;
+        }
+      }
+
+      function drawFinder(fr, fc) {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark =
+              inBox &&
+              (dr === 0 ||
+                dr === 6 ||
+                dc === 0 ||
+                dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setFunc(fr + dr, fc + dc, dark);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Alignment pattern at (26, 26) for Version 4
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const dark =
+            Math.abs(dr) === 2 ||
+            Math.abs(dc) === 2 ||
+            (dr === 0 && dc === 0);
+          setFunc(26 + dr, 26 + dc, dark);
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i <= size - 9; i++) {
+        if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+        if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+      }
+
+      // Dark module (4*V + 9, 8) = (25, 8)
+      setFunc(25, 8, true);
+
+      // Reserve format info slots
+      for (let i = 0; i <= 8; i++) {
+        if (!isFunc[8][i]) setFunc(8, i, false);
+        if (!isFunc[i][8]) setFunc(i, 8, false);
+      }
+      for (let i = size - 7; i < size; i++) {
+        setFunc(i, 8, false);
+      }
+      for (let i = size - 8; i < size; i++) {
+        setFunc(8, i, false);
+      }
+
+      // Zig-zag data placement
+      let bitIdx = 0;
+      let goingUp = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < size; vert++) {
+          const r = goingUp ? size - 1 - vert : vert;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) {
+              modules[r][c] = bitIdx < allBits.length ? allBits[bitIdx] : 0;
+              bitIdx++;
+            }
+          }
+        }
+        goingUp = !goingUp;
+      }
+
+      function applyFormatBits(grid, maskId) {
+        // Error correction level M = 00
+        const data5 = maskId & 7;
+        let rem = data5 << 10;
+        for (let i = 4; i >= 0; i--) {
+          if ((rem >> (i + 10)) & 1) {
+            rem ^= 0x537 << i;
+          }
+        }
+        const fmt = ((data5 << 10) | rem) ^ 0x5412;
+
+        function getBit(idx) {
+          return (fmt >> idx) & 1;
+        }
+
+        const tlRowCols = [0, 1, 2, 3, 4, 5, 7, 8];
+        for (let i = 0; i < tlRowCols.length; i++) {
+          grid[8][tlRowCols[i]] = getBit(14 - i);
+        }
+        const tlColRows = [7, 5, 4, 3, 2, 1, 0];
+        for (let i = 0; i < tlColRows.length; i++) {
+          grid[tlColRows[i]][8] = getBit(6 - i);
+        }
+        for (let i = 0; i < 7; i++) {
+          grid[size - 1 - i][8] = getBit(14 - i);
+        }
+        for (let i = 0; i < 8; i++) {
+          grid[8][size - 8 + i] = getBit(7 - i);
+        }
+      }
+
+      function maskMatch(maskId, r, c) {
+        switch (maskId) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function penaltyScore(grid) {
+        let score = 0;
+        // N1: adjacent same-color modules in rows/cols
+        for (let r = 0; r < size; r++) {
+          let runColor = grid[r][0];
+          let runLen = 1;
+          for (let c = 1; c < size; c++) {
+            if (grid[r][c] === runColor) {
+              runLen++;
+            } else {
+              if (runLen >= 5) score += 3 + (runLen - 5);
+              runColor = grid[r][c];
+              runLen = 1;
+            }
+          }
+          if (runLen >= 5) score += 3 + (runLen - 5);
+        }
+        for (let c = 0; c < size; c++) {
+          let runColor = grid[0][c];
+          let runLen = 1;
+          for (let r = 1; r < size; r++) {
+            if (grid[r][c] === runColor) {
+              runLen++;
+            } else {
+              if (runLen >= 5) score += 3 + (runLen - 5);
+              runColor = grid[r][c];
+              runLen = 1;
+            }
+          }
+          if (runLen >= 5) score += 3 + (runLen - 5);
+        }
+        // N2: 2x2 blocks
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = grid[r][c];
+            if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) {
+              score += 3;
+            }
+          }
+        }
+        // N3: finder-like 1:1:3:1:1 patterns
+        const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+        const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c <= size - 11; c++) {
+            let m1 = true;
+            let m2 = true;
+            for (let k = 0; k < 11; k++) {
+              if (grid[r][c + k] !== p1[k]) m1 = false;
+              if (grid[r][c + k] !== p2[k]) m2 = false;
+            }
+            if (m1 || m2) score += 40;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          for (let r = 0; r <= size - 11; r++) {
+            let m1 = true;
+            let m2 = true;
+            for (let k = 0; k < 11; k++) {
+              if (grid[r + k][c] !== p1[k]) m1 = false;
+              if (grid[r + k][c] !== p2[k]) m2 = false;
+            }
+            if (m1 || m2) score += 40;
+          }
+        }
+        // N4: dark ratio
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === 1) darkCount++;
+          }
+        }
+        const pct = (darkCount * 100) / (size * size);
+        const prev5 = Math.abs(Math.floor(pct / 5) * 5 - 50) / 5;
+        const next5 = Math.abs(Math.ceil(pct / 5) * 5 - 50) / 5;
+        score += Math.min(prev5, next5) * 10;
+        return score;
+      }
+
+      let bestMask = 0;
+      let bestScore = Infinity;
+      let bestGrid = null;
+
+      for (let maskId = 0; maskId < 8; maskId++) {
+        const candidate = modules.map(function (row, r) {
+          return row.map(function (val, c) {
+            if (!isFunc[r][c] && maskMatch(maskId, r, c)) {
+              return val ^ 1;
+            }
+            return val;
+          });
+        });
+        applyFormatBits(candidate, maskId);
+        const s = penaltyScore(candidate);
+        if (s < bestScore) {
+          bestScore = s;
+          bestMask = maskId;
+          bestGrid = candidate;
+        }
+      }
+
+      return bestGrid;
+    }
+
+    function renderQrSvg() {
+      const container = document.getElementById('qr-container');
+      if (!container) return;
+
+      const grid = buildQrMatrixV4M(ADDIGY_URL);
+      const size = grid.length;
+      const quiet = 4;
+      const viewSize = size + quiet * 2;
+      let pathD = ``;
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === 1) {
+            const x = c + quiet;
+            const y = r + quiet;
+            pathD += `M${x},${y}h1v1h-1z`;
+          }
+        }
+      }
+
+      container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewSize} ${viewSize}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${viewSize}" height="${viewSize}" fill="var(--qr-light)"/><path d="${pathD}" fill="var(--qr-dark)"/></svg>`;
+    }
+
+    /* ------------------------------------------------------------------
+       Interactive Clipboard Helper (with inline feedback)
+       ------------------------------------------------------------------ */
+    function copyTextValue(textValue, buttonId, defaultLabel) {
+      const btn = document.getElementById(buttonId);
+      if (!btn) return;
+
+      function showCopied() {
+        btn.classList.add('is-copied');
+        btn.textContent = `Copied`;
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.textContent = defaultLabel;
+        }, 1800);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textValue).then(showCopied).catch(function () {
+          fallbackCopy(textValue, showCopied);
+        });
+      } else {
+        fallbackCopy(textValue, showCopied);
+      }
+    }
+
+    function fallbackCopy(textValue, onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = textValue;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        /* Clipboard unavailable */
+      }
+      document.body.removeChild(ta);
+      onDone();
+    }
+
+    /* ------------------------------------------------------------------
+       Interactive Readiness Checklist + notebookAppApi Persistence
+       ------------------------------------------------------------------ */
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const pill = document.getElementById('checklist-progress-pill');
+      const status = document.getElementById('checklist-status-text');
+      if (!container || !pill || !status) return;
+
+      const rows = container.querySelectorAll('.check-row');
+      let doneCount = 0;
+
+      rows.forEach(function (row, idx) {
+        const isDone = Boolean(completedSteps[idx]);
+        if (isDone) doneCount++;
+        row.classList.toggle('is-done', isDone);
+        row.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        const box = row.querySelector('.check-box');
+        if (box) {
+          box.innerHTML = isDone
+            ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`
+            : ``;
+        }
+      });
+
+      pill.textContent = `${doneCount} / ${TOTAL_STEPS} completed`;
+      if (doneCount === TOTAL_STEPS) {
+        status.textContent = `Workstation verified — Datto RMM agent is active and Downloads is clean.`;
+        status.classList.add('all-done');
+      } else {
+        status.textContent = `Check off each step as you complete it on your workstation.`;
+        status.classList.remove('all-done');
+      }
+    }
+
+    async function persistChecklist() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({ completedSteps: completedSteps });
+        } catch (e) {
+          /* Ignore transient state write failures */
+        }
+      }
+    }
+
+    function toggleStep(idx) {
+      if (idx < 0 || idx >= TOTAL_STEPS) return;
+      completedSteps[idx] = !completedSteps[idx];
+      renderChecklist();
+      persistChecklist();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Reset Checklist`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset Checklist`;
+      completedSteps = [false, false, false, false, false, false];
+      renderChecklist();
+      persistChecklist();
+    }
+
+    async function initApp() {
+      renderQrSvg();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.completedSteps) && saved.completedSteps.length === TOTAL_STEPS) {
+            completedSteps = saved.completedSteps.map(Boolean);
+          }
+        } catch (e) {
+          /* Start clean if no saved state */
+        }
+      }
+
+      renderChecklist();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
